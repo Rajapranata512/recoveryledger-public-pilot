@@ -1,0 +1,25 @@
+name: RecoveryLedger public checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install demo API dependencies
+        run: python -m pip install -r api/requirements.txt
+      - name: Test demo API
+        working-directory: api
+        run: pytest -q
+      - name: Compile Python sources
+        run: python -m compileall -q api
+      - name: Verify safety boundary
+        shell: bash
+        run: |
+          ! grep -RInE 'canExecuteStock["'"']?[[:space:]]*:[[:space:]]*true|password[[:space:]]*=' --exclude='*.zip' .

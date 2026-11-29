@@ -19,6 +19,26 @@ RecoveryLedger is a UiPath-orchestrated, public-data-backed evidence and excepti
 - `RecoveryLedger-Demo-Script.md` - 3-5 minute demonstration script.
 - `SAP-Integration-Boundary.md` - read-only SAP adapter boundary and limitations.
 - `Project-Documentation.md` - project governance and release documentation.
+- `api/` - synthetic FastAPI validation service and tests.
+- `fixtures/official-uat.json` - six public UAT fixture examples.
+- `.github/workflows/ci.yml` - automated API tests, compile check, and safety boundary check.
+
+## Quick start: public demo API
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r api/requirements.txt
+uvicorn api.app:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs`, or run:
+
+```powershell
+python -m pytest api -q
+```
+
+The API accepts only the six synthetic scenario codes. It always returns `canExecuteStock: false` and does not connect to SAP, an ERP, or a production database. To use the endpoint from UiPath, configure an HTTP Request activity against the local or organisation-approved API URL and keep the connection read-only.
 
 ## Verification snapshot
 

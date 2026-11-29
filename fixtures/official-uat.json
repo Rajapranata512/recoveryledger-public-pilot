@@ -1,0 +1,8 @@
+[
+  {"case_id": "demo-qty-01", "scenario_code": "PD-QTY-01", "evidence_complete": false},
+  {"case_id": "demo-can-02", "scenario_code": "PD-CAN-02", "evidence_complete": false},
+  {"case_id": "demo-mut-03", "scenario_code": "PD-MUT-03", "integrity_ok": false},
+  {"case_id": "demo-rpl-04", "scenario_code": "PD-RPL-04", "replay": true},
+  {"case_id": "demo-rej-05", "scenario_code": "PD-REJ-05"},
+  {"case_id": "demo-tmo-06", "scenario_code": "PD-TMO-06"}
+]
