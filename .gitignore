@@ -1,0 +1,21 @@
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+*token*
+*password*
+
+# Temporary files
+tmp/
+temp/
+__pycache__/
+*.log

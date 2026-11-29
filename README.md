@@ -1,0 +1,38 @@
+# RecoveryLedger Public-Data Pilot v1.1
+
+RecoveryLedger is a UiPath-orchestrated, public-data-backed evidence and exception-management pilot. It validates procurement evidence, routes uncertain cases to human review, prevents replay side effects, records timeout/error outcomes, and exports an auditable ledger for BI consumption.
+
+## Public scope
+
+- UiPath remains the orchestration layer.
+- Python/SQL validation is deterministic for the published fixtures.
+- All demo scenarios are read-only and keep `canExecuteStock=false`.
+- Public evidence uses PNCP-derived facts and explicitly labelled synthetic overlays.
+- SAP is documented as a bounded future read-only adapter; this release does not claim a live SAP OData connection.
+
+## Contents
+
+- `release/RecoveryLedger-v1.1-Public-Source.zip` - sanitized UiPath source package (flow/project files only; no bindings, tenant snapshots, or runtime logs).
+- `release/RecoveryLedger-v1.1-Public-Source.sha256` - SHA-256 checksum for the public source package.
+- `RecoveryLedger-Case-Study.md` - problem, controls, outcomes, and claim boundaries.
+- `RecoveryLedger-Architecture.md` - system and data-flow architecture.
+- `RecoveryLedger-Demo-Script.md` - 3-5 minute demonstration script.
+- `SAP-Integration-Boundary.md` - read-only SAP adapter boundary and limitations.
+- `Project-Documentation.md` - project governance and release documentation.
+
+## Verification snapshot
+
+- 6 UAT fixtures represented.
+- 9,697 public-data cases and 58,182 synthetic scenarios.
+- QA failures: 0 in the published verification snapshot.
+- Node regression: 5/5 test files passed.
+- Package verifier and public-pilot verifier passed.
+
+## Reproducibility
+
+The public source ZIP contains the flow/project files needed to inspect the automation. The complete locally verified evidence archive remains a local handoff artifact and is not uploaded because it contains internal runtime metadata. Do not add credentials, tokens, cookies, private SAP endpoints, or production data to this repository.
+
+## Disclaimer
+
+This is a portfolio/sandbox implementation, not a production ERP integration or a measured company pilot. Claims of business impact require a separate organisation-approved pilot with baseline and assisted observations.
+
