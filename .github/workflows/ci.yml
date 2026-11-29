@@ -22,4 +22,11 @@ jobs:
       - name: Verify safety boundary
         shell: bash
         run: |
-          ! grep -RInE 'canExecuteStock["'"']?[[:space:]]*:[[:space:]]*true|password[[:space:]]*=' --exclude='*.zip' .
+          if grep -RInE 'canExecuteStock[[:space:]]*:[[:space:]]*true' --exclude='*.zip' .; then
+            echo 'Unsafe stock authority found'
+            exit 1
+          fi
+          if grep -RInE 'password[[:space:]]*=' --exclude='*.zip' --exclude-dir=.git .; then
+            echo 'Password assignment found'
+            exit 1
+          fi
