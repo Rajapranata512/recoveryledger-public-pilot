@@ -22,6 +22,7 @@ RecoveryLedger is a UiPath-orchestrated, public-data-backed evidence and excepti
 - `api/` - synthetic FastAPI validation service and tests.
 - `fixtures/official-uat.json` - six public UAT fixture examples.
 - `.github/workflows/ci.yml` - automated API tests, compile check, and safety boundary check.
+- `docs/PRODUCTION-READINESS.md` - protected UiPath proxy and go-live gates.
 
 ## Quick start: public demo API
 
@@ -39,6 +40,10 @@ python -m pytest api -q
 ```
 
 The API accepts only the six synthetic scenario codes. It always returns `canExecuteStock: false` and does not connect to SAP, an ERP, or a production database. To use the endpoint from UiPath, configure an HTTP Request activity against the local or organisation-approved API URL and keep the connection read-only.
+
+## UiPath production bridge
+
+`POST /uipath/jobs` is a backend-only proxy. It is disabled by default and reads `UIPATH_*` values from a deployment secret store. The browser never receives the client secret. See `api/.env.example`, `docker-compose.yml`, and `docs/PRODUCTION-READINESS.md` before any organisation-approved pilot.
 
 ## Verification snapshot
 

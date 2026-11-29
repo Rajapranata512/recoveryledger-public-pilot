@@ -7,6 +7,7 @@ from typing import Literal
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
+from uipath_proxy import readiness, start_job
 
 app = FastAPI(title="RecoveryLedger Demo API", version="1.1.0")
 
@@ -24,6 +25,18 @@ class ValidationRequest(BaseModel):
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "scope": "synthetic-read-only-demo"}
+
+@app.get("/ready")
+def ready() -> dict[str, object]:
+    return readiness()
+
+class UiPathJobRequest(BaseModel):
+    process_key: str = Field(min_length=1)
+    input_arguments: dict[str, object] = Field(default_factory=dict)
+
+@app.post("/uipath/jobs", status_code=202)
+async def create_uipath_job(request: UiPathJobRequest) -> dict[str, object]:
+    return {"accepted": True, **await start_job(request.process_key, request.input_arguments)}
 
 
 @app.post("/validate")

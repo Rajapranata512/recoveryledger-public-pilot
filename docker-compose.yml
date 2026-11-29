@@ -1,0 +1,9 @@
+services:
+  recoveryledger-api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: ./api/.env.example
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
