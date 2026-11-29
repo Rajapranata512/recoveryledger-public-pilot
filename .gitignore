@@ -18,4 +18,5 @@ Thumbs.db
 tmp/
 temp/
 __pycache__/
+.pytest_cache/
 *.log
