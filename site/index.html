@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="RecoveryLedger operations console for evidence recovery and exception management." />
+    <title>RecoveryLedger | Operations Console</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">RL</span><span>RecoveryLedger</span></div>
+        <div class="workspace-label">PUBLIC-DATA PILOT <span class="status-dot"></span></div>
+        <nav class="nav" aria-label="Primary navigation">
+          <button class="nav-item active" data-view="overview"><span>⌂</span>Operations</button>
+          <button class="nav-item" data-view="cases"><span>▤</span>Case queue <b>6</b></button>
+          <button class="nav-item" data-view="quality"><span>◫</span>Data quality</button>
+          <button class="nav-item" data-view="runs"><span>↗</span>Run history</button>
+          <button class="nav-item" data-view="architecture"><span>⌘</span>Architecture</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="env-card"><span class="mini-label">ENVIRONMENT</span><strong>Sandbox / read-only</strong><span>UiPath demo mode</span></div>
+          <a href="https://github.com/Rajapranata512/recoveryledger-public-pilot" target="_blank" rel="noreferrer" class="repo-link">View public release ↗</a>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div><span class="eyebrow">OPERATIONS CONSOLE</span><h1 id="view-title">Operations overview</h1></div>
+          <div class="top-actions"><span class="read-only"><i></i> Read-only</span><button class="secondary-button" id="refresh">↻ Refresh</button></div>
+        </header>
+
+        <section id="view-overview" class="view active-view">
+          <div class="notice"><span class="notice-icon">i</span><div><strong>Public-data pilot</strong><p>Synthetic fixtures demonstrate evidence recovery controls. No stock, ERP, or company write is authorized.</p></div><span class="notice-code">canExecuteStock = false</span></div>
+          <div class="metric-grid">
+            <article class="metric"><span>Open cases</span><strong>4</strong><em class="neutral">of 6 fixtures</em></article>
+            <article class="metric"><span>Blocked before queue</span><strong>1</strong><em class="good">integrity control</em></article>
+            <article class="metric"><span>Escalated</span><strong>1</strong><em class="warn">timeout path</em></article>
+            <article class="metric"><span>Replay side effects</span><strong>0</strong><em class="good">idempotent</em></article>
+          </div>
+          <div class="content-grid">
+            <section class="panel wide"><div class="panel-head"><div><span class="eyebrow">CASE QUEUE</span><h2>Active recovery cases</h2></div><button class="text-button" data-view-link="cases">View all →</button></div><div id="overview-table"></div></section>
+            <section class="panel"><div class="panel-head"><div><span class="eyebrow">CONTROL HEALTH</span><h2>System pulse</h2></div></div><div class="pulse"><div class="pulse-ring"><strong>100%</strong><span>safe paths</span></div><div class="pulse-list"><div><span class="legend green"></span><span>Deterministic validation</span><b>PASS</b></div><div><span class="legend blue"></span><span>Human review routing</span><b>PASS</b></div><div><span class="legend amber"></span><span>Upstream coverage</span><b>37 mo</b></div></div></div><div class="last-run">Last verified <strong>29 Nov 2026, 14:20 WIB</strong></div></section>
+          </div>
+        </section>
+
+        <section id="view-cases" class="view"><div class="toolbar"><div class="search"><span>⌕</span><input id="case-search" placeholder="Search case or scenario" /></div><select id="status-filter"><option value="all">All statuses</option><option value="open">Open</option><option value="blocked">Blocked</option><option value="escalated">Escalated</option></select><select id="scenario-filter"><option value="all">All scenarios</option><option>PD-QTY-01</option><option>PD-CAN-02</option><option>PD-MUT-03</option><option>PD-RPL-04</option><option>PD-REJ-05</option><option>PD-TMO-06</option></select></div><section class="panel"><div class="panel-head"><div><span class="eyebrow">SIX OFFICIAL FIXTURES</span><h2>Case queue</h2></div><span class="table-count" id="case-count">6 cases</span></div><div id="cases-table"></div></section></section>
+
+        <section id="view-quality" class="view"><div class="metric-grid"><article class="metric"><span>Data quality score</span><strong>96.4%</strong><em class="good">+2.1% this run</em></article><article class="metric"><span>Validated archives</span><strong>160/189</strong><em class="warn">29 upstream failures retained</em></article><article class="metric"><span>Curated cases</span><strong>9,697</strong><em class="neutral">public facts</em></article><article class="metric"><span>Scenario coverage</span><strong>58,182</strong><em class="good">six per case</em></article></div><div class="content-grid"><section class="panel wide"><div class="panel-head"><div><span class="eyebrow">QUALITY DIMENSIONS</span><h2>Trust signals</h2></div></div><div class="quality-list"><div class="quality-row"><span>Completeness</span><div class="bar"><i style="width:98%"></i></div><b>98%</b></div><div class="quality-row"><span>Validity</span><div class="bar"><i style="width:100%"></i></div><b>100%</b></div><div class="quality-row"><span>Uniqueness</span><div class="bar"><i style="width:100%"></i></div><b>100%</b></div><div class="quality-row"><span>Lineage coverage</span><div class="bar"><i style="width:95%"></i></div><b>95%</b></div></div></section><section class="panel"><div class="panel-head"><div><span class="eyebrow">SOURCE BOUNDARY</span><h2>Known limitations</h2></div></div><ul class="limit-list"><li><span class="dot amber"></span>29 PNCP archives unavailable upstream</li><li><span class="dot blue"></span>Facts and synthetic overlays separated</li><li><span class="dot green"></span>No direct identifiers in exports</li></ul></section></div></section>
+
+        <section id="view-runs" class="view"><section class="panel"><div class="panel-head"><div><span class="eyebrow">UIPATH ORCHESTRATOR</span><h2>Run history</h2></div><span class="read-only"><i></i> demo evidence</span></div><div class="run-list"><div class="run"><span class="run-icon success">✓</span><div><strong>UAT reconciliation · six fixtures</strong><span>PublicDataRecovery · 29 Nov 2026 14:20 WIB</span></div><b class="pill pass">PASS</b><span class="duration">18.4s</span></div><div class="run"><span class="run-icon success">✓</span><div><strong>PD-RPL-04 replay probe</strong><span>Duplicate rejected · no second task</span></div><b class="pill pass">PASS</b><span class="duration">2.1s</span></div><div class="run"><span class="run-icon blocked">!</span><div><strong>PD-MUT-03 integrity gate</strong><span>Stopped before queue/task</span></div><b class="pill blocked-pill">BLOCKED</b><span class="duration">0.8s</span></div></div></section></section>
+
+        <section id="view-architecture" class="view"><section class="panel architecture-panel"><div class="panel-head"><div><span class="eyebrow">SYSTEM DESIGN</span><h2>Evidence-to-decision flow</h2></div></div><div class="flow"><div class="flow-node source"><small>01 · SOURCE</small><strong>PNCP / CSV</strong><span>official facts + fixtures</span></div><span class="flow-arrow">→</span><div class="flow-node"><small>02 · ORCHESTRATE</small><strong>UiPath</strong><span>queue, retry, review</span></div><span class="flow-arrow">→</span><div class="flow-node"><small>03 · VALIDATE</small><strong>Python API</strong><span>deterministic rules</span></div><span class="flow-arrow">→</span><div class="flow-node"><small>04 · RECORD</small><strong>SQL ledger</strong><span>audit + lineage</span></div><span class="flow-arrow">→</span><div class="flow-node output"><small>05 · CONSUME</small><strong>BI / API</strong><span>read-only insight</span></div></div><div class="architecture-note"><strong>Enterprise boundary</strong><p>UiPath credentials belong on a protected backend. The public site runs synthetic demo mode and never exposes an Orchestrator token or SAP endpoint.</p></div></section></section>
+      </main>
+    </div>
+    <div id="case-drawer" class="drawer" aria-hidden="true"><button class="drawer-close" id="drawer-close">×</button><div id="drawer-content"></div></div><div id="drawer-backdrop" class="backdrop" aria-hidden="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
