@@ -3,13 +3,26 @@
 This API uses only synthetic fixtures. It never authorizes stock or ERP writes.
 """
 
+import hashlib
+import json
 from typing import Literal
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from uipath_proxy import readiness, start_job
 
 app = FastAPI(title="RecoveryLedger Demo API", version="1.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://rajapranata512.github.io",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+    ],
+    allow_methods=["GET", "POST"],
+    allow_headers=["content-type"],
+)
 
 
 class ValidationRequest(BaseModel):
@@ -60,11 +73,19 @@ def validate(request: ValidationRequest) -> dict[str, object]:
         decision = "Validated"
         case_status = "open"
 
+    audit_source = json.dumps(request.model_dump(), sort_keys=True).encode("utf-8")
+    audit_id = f"demo-{hashlib.sha256(audit_source).hexdigest()[:16]}"
+    queue_side_effect = decision not in {"BLOCKED_INTEGRITY", "REPLAY_REJECTED"}
+
     return {
         "case_id": request.case_id,
         "scenario_code": request.scenario_code,
         "decision": decision,
         "case_status": case_status,
+        "mode": "synthetic-demo",
+        "audit_id": audit_id,
+        "queue_side_effect": queue_side_effect,
+        "task_side_effect": decision not in {"BLOCKED_INTEGRITY", "REPLAY_REJECTED", "Timed out and escalated"},
         "canExecuteStock": False,
         "companyImpactClaimed": False,
         "audit_record_created": True,

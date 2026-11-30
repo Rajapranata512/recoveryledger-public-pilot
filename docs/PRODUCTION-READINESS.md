@@ -7,6 +7,8 @@
 - Demo mode is the default (`UIPATH_ENABLED=false`).
 - Docker image and compose definition use a read-only container filesystem.
 - Job starts are rejected until required runtime configuration is present.
+- Serverless demo packaging is available through `api/index.py` and
+  `vercel.json`; it uses synthetic fixtures only and does not enable UiPath.
 
 ## Organisation-owned inputs still required
 

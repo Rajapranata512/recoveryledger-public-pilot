@@ -39,6 +39,26 @@ Open `http://127.0.0.1:8000/docs`, or run:
 python -m pytest api -q
 ```
 
+### Public serverless deployment (optional)
+
+The API is also packaged for a serverless deployment. Import this repository
+into a Vercel project; `api/index.py` exposes the FastAPI app and `vercel.json`
+selects the Python runtime. No environment variables are required for the
+synthetic demo. The endpoint remains read-only and CORS is limited to the
+published GitHub Pages origin plus local development origins.
+
+After deployment, test the public endpoint with:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri "https://<your-function-domain>/api/validate" `
+  -ContentType "application/json" `
+  -Body '{"case_id":"demo-001","scenario_code":"PD-QTY-01"}'
+```
+
+This serverless path does not connect to UiPath, SAP, or company data. The
+protected `/uipath/jobs` bridge remains disabled unless an organisation-owned
+backend supplies approved secrets.
+
 The API accepts only the six synthetic scenario codes. It always returns `canExecuteStock: false` and does not connect to SAP, an ERP, or a production database. To use the endpoint from UiPath, configure an HTTP Request activity against the local or organisation-approved API URL and keep the connection read-only.
 
 ## UiPath production bridge

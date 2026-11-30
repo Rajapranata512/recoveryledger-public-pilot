@@ -40,3 +40,24 @@ def test_replay_is_rejected():
         },
     ).json()
     assert body["decision"] == "REPLAY_REJECTED"
+    assert body["queue_side_effect"] is False
+    assert body["task_side_effect"] is False
+
+
+def test_timeout_escalates_without_orphan_task():
+    body = client.post(
+        "/validate",
+        json={"case_id": "demo-006", "scenario_code": "PD-TMO-06"},
+    ).json()
+    assert body["decision"] == "Timed out and escalated"
+    assert body["case_status"] == "escalated"
+    assert body["task_side_effect"] is False
+
+
+def test_response_is_reproducible_and_marked_synthetic():
+    payload = {"case_id": "demo-001", "scenario_code": "PD-QTY-01"}
+    first = client.post("/validate", json=payload).json()
+    second = client.post("/validate", json=payload).json()
+    assert first["audit_id"] == second["audit_id"]
+    assert first["mode"] == "synthetic-demo"
+    assert first["companyImpactClaimed"] is False
