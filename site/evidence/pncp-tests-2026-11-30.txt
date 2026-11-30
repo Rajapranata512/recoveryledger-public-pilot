@@ -1,0 +1,68 @@
+RecoveryLedger PNCP evidence | 2026-11-30 14:05:36 +07:00
+Python 3.11.9
+
+> python -B RecoveryLedger-Pilot/public-data/test_pncp_pipeline.py
+test_acquisition_records_success_and_failure_without_hiding_either (__main__.IntegrityContractTests.test_acquisition_records_success_and_failure_without_hiding_either) ... [1/2] 2021-08 purchase: downloaded
+[2/2] 2021-09 purchase: error
+ok
+test_archive_download_is_atomic_validated_and_resumable (__main__.IntegrityContractTests.test_archive_download_is_atomic_validated_and_resumable) ... ok
+test_expected_manifest_contains_three_files_for_each_month (__main__.IntegrityContractTests.test_expected_manifest_contains_three_files_for_each_month) ... ok
+test_interrupted_transfer_keeps_partial_for_resume (__main__.IntegrityContractTests.test_interrupted_transfer_keeps_partial_for_resume) ... ok
+test_invalid_schema_never_replaces_raw_destination (__main__.IntegrityContractTests.test_invalid_schema_never_replaces_raw_destination) ... ok
+test_required_schema_accepts_extra_columns_but_rejects_missing_keys (__main__.IntegrityContractTests.test_required_schema_accepts_extra_columns_but_rejects_missing_keys) ... ok
+test_sha256_changes_when_downloaded_bytes_change (__main__.IntegrityContractTests.test_sha256_changes_when_downloaded_bytes_change) ... ok
+test_system_transport_keeps_archive_validation_contract (__main__.IntegrityContractTests.test_system_transport_keeps_archive_validation_contract) ... ok
+test_complete_window_has_63_months_and_excludes_open_month (__main__.PartitionContractTests.test_complete_window_has_63_months_and_excludes_open_month) ... ok
+test_official_urls_are_deterministic_for_each_file_kind (__main__.PartitionContractTests.test_official_urls_are_deterministic_for_each_file_kind) ... ok
+test_unknown_file_kind_is_rejected (__main__.PartitionContractTests.test_unknown_file_kind_is_rejected) ... ok
+test_empty_source_cannot_create_untraceable_scenarios (__main__.ScenarioContractTests.test_empty_source_cannot_create_untraceable_scenarios) ... ok
+test_overlay_is_deterministic_and_never_overwrites_public_facts (__main__.ScenarioContractTests.test_overlay_is_deterministic_and_never_overwrites_public_facts) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.140s
+
+OK
+Exit code: 0
+
+> python -B RecoveryLedger-Pilot/public-data/test_pncp_curate.py
+test_deterministic_sample_is_stable_and_stratified (__main__.CuratedContractTests.test_deterministic_sample_is_stable_and_stratified) ... ok
+test_export_contract_rejects_direct_names_and_national_ids (__main__.CuratedContractTests.test_export_contract_rejects_direct_names_and_national_ids) ... ok
+test_masking_is_deterministic_and_does_not_reveal_identifier (__main__.CuratedContractTests.test_masking_is_deterministic_and_does_not_reveal_identifier) ... ok
+test_month_curator_joins_facts_masks_parties_and_keeps_lineage (__main__.CuratedContractTests.test_month_curator_joins_facts_masks_parties_and_keeps_lineage) ... [1/1] curated 2021-08: 1 cases
+ok
+test_only_months_with_all_three_validated_archives_are_complete (__main__.CuratedContractTests.test_only_months_with_all_three_validated_archives_are_complete) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.133s
+
+OK
+Exit code: 0
+
+> python -B RecoveryLedger-Pilot/public-data/test_build_uat_package.py
+test_package_contains_all_six_scenarios_and_no_stock_authority (__main__.UatPackageTests.test_package_contains_all_six_scenarios_and_no_stock_authority) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.064s
+
+OK
+Exit code: 0
+
+> python -B RecoveryLedger-Pilot/public-data/test_export_powerbi.py
+test_exports_reconcile_and_preserve_claim_boundary (__main__.PowerBiExportTests.test_exports_reconcile_and_preserve_claim_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.090s
+
+OK
+Exit code: 0
+
+> python -B RecoveryLedger-Pilot/public-data/test_verify_public_pilot.py
+test_current_public_pilot_artifacts_pass_contract (__main__.PublicPilotVerificationTests.test_current_public_pilot_artifacts_pass_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.111s
+
+OK
+Exit code: 0
+
+Total: 21 tests passed across 5 suites.

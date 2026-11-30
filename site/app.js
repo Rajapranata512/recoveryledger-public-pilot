@@ -35,3 +35,13 @@ document.querySelector('#case-search').addEventListener('input', renderTables); 
 document.querySelector('#refresh').addEventListener('click', e => { e.currentTarget.textContent = '✓ Updated'; setTimeout(() => e.currentTarget.textContent = '↻ Refresh', 1200); });
 document.querySelector('#drawer-close').addEventListener('click', closeDrawer); document.querySelector('#drawer-backdrop').addEventListener('click', closeDrawer);
 renderTables();
+
+function openLinkedEvidence() {
+  if (window.location.hash === '#pncp-verification') {
+    activate('documentation');
+    document.getElementById('pncp-verification').scrollIntoView();
+  }
+}
+
+window.addEventListener('hashchange', openLinkedEvidence);
+openLinkedEvidence();

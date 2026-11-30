@@ -1,0 +1,15 @@
+RecoveryLedger PNCP evidence | 2026-11-30 14:05:36 +07:00
+Python 3.11.9
+
+DuckDB queried cases.parquet and scenarios.parquet directly with pncp-reconciliation.sql.
+
+DuckDB 1.4.4
+procurement_cases: 9697
+synthetic_scenarios: 58182
+duplicate_case_ids: 0
+duplicate_scenario_ids: 0
+scenarios_without_parent: 0
+cases_without_exactly_6_scenarios: 0
+scenarios_without_synthetic_label: 0
+scenarios_without_stock_flag_false: 0
+Exit code: 0

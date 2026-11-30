@@ -57,7 +57,7 @@
 
         <section id="view-documentation" class="view">
           <div class="documentation-intro panel"><div><span class="eyebrow">PORTFOLIO EVIDENCE</span><h2>Documentation</h2><p>Curated screenshots that make the workflow, controls, and verification trail easy to review.</p></div><span class="notice-code">SYNTHETIC / READ-ONLY</span></div>
-          <section class="panel pncp-proof">
+          <section class="panel pncp-proof" id="pncp-verification">
             <div class="panel-head">
               <div><span class="eyebrow">DATA ENGINEERING</span><h2>PNCP pipeline verification</h2></div>
               <span class="pill pass">PASS</span>
@@ -67,6 +67,11 @@
               <a href="evidence/pncp-verification-2026-11-30.png"><img src="evidence/pncp-verification-2026-11-30.png" alt="Verifier output showing PASS, 9,697 cases, 58,182 synthetic scenarios, and zero violations across four checks" width="968" height="530" loading="lazy"></a>
               <figcaption>30 Nov 2026, 13:55:59 WIB. Screenshot of selected fields from the rerun. <a href="evidence/pncp-verification-2026-11-30.json">Full verifier output (JSON)</a></figcaption>
             </figure>
+            <h3>Test logs and SQL reconciliation</h3>
+            <ul>
+              <li>21 tests passed across five Python suites. <a href="evidence/pncp-tests-2026-11-30.txt">View execution log</a></li>
+              <li>DuckDB queried both Parquet files directly. All 9,697 cases had exactly six scenarios, and every scenario matched a case. <a href="evidence/pncp-reconciliation-2026-11-30.txt">View query results</a> · <a href="evidence/pncp-reconciliation.sql">View SQL</a></li>
+            </ul>
           </section>
           <div class="evidence-grid">
             <article class="evidence-card"><a href="evidence/architecture-system-map.png" target="_blank" rel="noreferrer"><img src="evidence/architecture-system-map.png" alt="RecoveryLedger system map showing UiPath and review paths"><div><span class="eyebrow">ARCHITECTURE</span><h3>System map</h3><p>Shows the coordinator, subworkflows, review branch, and no-authority boundary.</p></div></a></article>
@@ -93,6 +98,6 @@
       </main>
     </div>
     <div id="case-drawer" class="drawer" aria-hidden="true"><button class="drawer-close" id="drawer-close">×</button><div id="drawer-content"></div></div><div id="drawer-backdrop" class="backdrop" aria-hidden="true"></div>
-    <script src="app.js"></script>
+    <script src="app.js?v=pncp-evidence"></script>
   </body>
 </html>
