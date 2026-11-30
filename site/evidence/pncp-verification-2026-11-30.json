@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "cases": 9697,
+  "scenarios": 58182,
+  "complete_months": 37,
+  "qa_failures": 0,
+  "uat_cases": 6,
+  "qa": [
+    {
+      "check": "duplicate_source_id",
+      "failures": 0
+    },
+    {
+      "check": "duplicate_scenario_id",
+      "failures": 0
+    },
+    {
+      "check": "unlabelled_synthetic_scenario",
+      "failures": 0
+    },
+    {
+      "check": "stock_authorized_scenario",
+      "failures": 0
+    }
+  ],
+  "checks": {
+    "qa_failures_zero": true,
+    "case_count_matches_profile": true,
+    "scenario_count_matches_profile": true,
+    "six_scenarios_per_case": true,
+    "six_scenario_codes": true,
+    "month_count_matches_profile": true,
+    "facts_and_overlay_separated": true,
+    "direct_identifiers_excluded": true,
+    "uipath_v1_frozen": true,
+    "no_company_impact_claim": true,
+    "uat_has_six_cases": true,
+    "uat_has_no_stock_authority": true,
+    "powerbi_counts_reconcile": true,
+    "powerbi_company_impact_not_claimed": true
+  }
+}

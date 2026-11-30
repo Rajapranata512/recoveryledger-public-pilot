@@ -57,6 +57,17 @@
 
         <section id="view-documentation" class="view">
           <div class="documentation-intro panel"><div><span class="eyebrow">PORTFOLIO EVIDENCE</span><h2>Documentation</h2><p>Curated screenshots that make the workflow, controls, and verification trail easy to review.</p></div><span class="notice-code">SYNTHETIC / READ-ONLY</span></div>
+          <section class="panel pncp-proof">
+            <div class="panel-head">
+              <div><span class="eyebrow">DATA ENGINEERING</span><h2>PNCP pipeline verification</h2></div>
+              <span class="pill pass">PASS</span>
+            </div>
+            <p>DuckDB and Parquet verification confirmed 9,697 procurement cases and 58,182 synthetic scenarios. All four QA checks returned zero violations.</p>
+            <figure>
+              <a href="evidence/pncp-verification-2026-11-30.png"><img src="evidence/pncp-verification-2026-11-30.png" alt="Verifier output showing PASS, 9,697 cases, 58,182 synthetic scenarios, and zero violations across four checks" width="968" height="530" loading="lazy"></a>
+              <figcaption>30 Nov 2026, 13:55:59 WIB. Screenshot of selected fields from the rerun. <a href="evidence/pncp-verification-2026-11-30.json">Full verifier output (JSON)</a></figcaption>
+            </figure>
+          </section>
           <div class="evidence-grid">
             <article class="evidence-card"><a href="evidence/architecture-system-map.png" target="_blank" rel="noreferrer"><img src="evidence/architecture-system-map.png" alt="RecoveryLedger system map showing UiPath and review paths"><div><span class="eyebrow">ARCHITECTURE</span><h3>System map</h3><p>Shows the coordinator, subworkflows, review branch, and no-authority boundary.</p></div></a></article>
             <article class="evidence-card"><a href="evidence/runtime-execution-trace.jpg" target="_blank" rel="noreferrer"><img src="evidence/runtime-execution-trace.jpg" alt="UiPath Maestro completed execution trace"><div><span class="eyebrow">RUNTIME</span><h3>Execution trace</h3><p>Completed UiPath run with validation, Quick Form, and end state visible.</p></div></a></article>

@@ -1,5 +1,10 @@
 .documentation-intro{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
 .documentation-intro p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.pncp-proof{margin-bottom:17px}
+.pncp-proof p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.pncp-proof figure{margin:0}
+.pncp-proof img{display:block;max-width:100%;height:auto;border-radius:6px}
+.pncp-proof figcaption{margin-top:8px;color:var(--muted);font-size:13px}
 .evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .evidence-card{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden;box-shadow:var(--shadow)}
 .evidence-card a{display:block;color:inherit;text-decoration:none;height:100%}
