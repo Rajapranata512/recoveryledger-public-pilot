@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-30T15:58:41+07:00",
+  "source_manifest": {
+    "entries": 189,
+    "status_counts": {
+      "cached": 160,
+      "error": 29
+    }
+  },
+  "source_partition_sample": {
+    "month": "2021-08",
+    "local_sha256_and_size_match_manifest": [
+      {
+        "kind": "purchase",
+        "official_url": "https://repositorio.dados.gov.br/seges/comprasgov/pncp/2021/08/compra_2021_08.csv.zip",
+        "bytes": 192254,
+        "sha256": "922f733b72df98ab62d350bd3a45ea86103d39e68c0d19aee77fd5b928bc34a1"
+      },
+      {
+        "kind": "item",
+        "official_url": "https://repositorio.dados.gov.br/seges/comprasgov/pncp/2021/08/compra_item_2021_08.csv.zip",
+        "bytes": 175614,
+        "sha256": "928c8b74cbcf3abb6842bc5d93cc4927d4027ff2f48d16b1ece8a5b707ade0c8"
+      },
+      {
+        "kind": "result",
+        "official_url": "https://repositorio.dados.gov.br/seges/comprasgov/pncp/2021/08/item_resultado_2021_08.csv.zip",
+        "bytes": 34208,
+        "sha256": "6381f7a8abc5c7055c53ddb22bd7bf08d8389bc324d0efdccce4f8ced1d01118"
+      }
+    ]
+  },
+  "curated_parquet_sha256_matches_manifest": {
+    "cases.parquet": "ce524269d948689951f78e633eb0f895e7c25bd962c276593ecf9a1854b29175",
+    "scenarios.parquet": "1da273fa821d4f767d0f3bcd0d80ab0c790623f92a2b56bfcbf3348516177581"
+  },
+  "duckdb_sample": {
+    "scope": "One curated case joined to scenarios by source_id. Source identifier omitted from public output.",
+    "source_month": "2021-08",
+    "scenarios": [
+      {
+        "code": "PD-CAN-02",
+        "synthetic": true,
+        "can_execute_stock": false
+      },
+      {
+        "code": "PD-MUT-03",
+        "synthetic": true,
+        "can_execute_stock": false
+      },
+      {
+        "code": "PD-QTY-01",
+        "synthetic": true,
+        "can_execute_stock": false
+      },
+      {
+        "code": "PD-REJ-05",
+        "synthetic": true,
+        "can_execute_stock": false
+      },
+      {
+        "code": "PD-RPL-04",
+        "synthetic": true,
+        "can_execute_stock": false
+      },
+      {
+        "code": "PD-TMO-06",
+        "synthetic": true,
+        "can_execute_stock": false
+      }
+    ]
+  },
+  "power_bi_export_manifest": {
+    "case_count": 9697,
+    "scenario_count": 58182,
+    "uat_count": 6,
+    "matching_csv_sha256": {
+      "PNCP-Public-Readiness.csv": "81dd7f507564291206dc84b1813023066d3f55f104fde64c94132d632c98f25f",
+      "PNCP-Scenario-Coverage.csv": "3ab9d3f3e5b143d8859517d321f649f7b7f86a31d7dc42cf74fc93c9aa87614a",
+      "PNCP-UAT-Outcomes.csv": "81450281dc54f8c8db40a665702c40db74cb8b1ab958e5514f43edcf5d53c7d3"
+    }
+  }
+}
