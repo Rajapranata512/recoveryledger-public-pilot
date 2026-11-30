@@ -8,6 +8,12 @@
 .evidence-card h3{font-size:15px;margin:3px 0 5px;letter-spacing:-.02em}
 .evidence-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
 .documentation-lower{margin-top:17px}
+.uat-panel{margin-top:17px}
+.evidence-table-wrap{overflow-x:auto}
+.uat-table{min-width:920px}
+.uat-table td{vertical-align:top}
+.evidence-footnote{margin:14px 0 0;color:var(--muted);font-size:12px}
+.evidence-footnote code{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#41546a}
 .evidence-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .evidence-map div{border:1px solid var(--line);border-radius:5px;padding:12px 13px;display:grid;gap:3px}
 .evidence-map strong{font-size:12px}.evidence-map span{font-size:12px;color:var(--muted)}
