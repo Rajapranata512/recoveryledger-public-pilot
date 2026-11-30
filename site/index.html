@@ -6,6 +6,7 @@
     <meta name="description" content="RecoveryLedger operations console for evidence recovery and exception management." />
     <title>RecoveryLedger | Operations Console</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="documentation.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -18,6 +19,7 @@
           <button class="nav-item" data-view="quality"><span>◫</span>Data quality</button>
           <button class="nav-item" data-view="runs"><span>↗</span>Run history</button>
           <button class="nav-item" data-view="architecture"><span>⌘</span>Architecture</button>
+          <button class="nav-item" data-view="documentation"><span>▧</span>Documentation</button>
         </nav>
         <div class="sidebar-bottom">
           <div class="env-card"><span class="mini-label">ENVIRONMENT</span><strong>Sandbox / read-only</strong><span>UiPath demo mode</span></div>
@@ -52,6 +54,22 @@
         <section id="view-runs" class="view"><section class="panel"><div class="panel-head"><div><span class="eyebrow">UIPATH ORCHESTRATOR</span><h2>Run history</h2></div><span class="read-only"><i></i> demo evidence</span></div><div class="run-list"><div class="run"><span class="run-icon success">✓</span><div><strong>UAT reconciliation · six fixtures</strong><span>PublicDataRecovery · 29 Nov 2026 14:20 WIB</span></div><b class="pill pass">PASS</b><span class="duration">18.4s</span></div><div class="run"><span class="run-icon success">✓</span><div><strong>PD-RPL-04 replay probe</strong><span>Duplicate rejected · no second task</span></div><b class="pill pass">PASS</b><span class="duration">2.1s</span></div><div class="run"><span class="run-icon blocked">!</span><div><strong>PD-MUT-03 integrity gate</strong><span>Stopped before queue/task</span></div><b class="pill blocked-pill">BLOCKED</b><span class="duration">0.8s</span></div></div></section></section>
 
         <section id="view-architecture" class="view"><section class="panel architecture-panel"><div class="panel-head"><div><span class="eyebrow">SYSTEM DESIGN</span><h2>Evidence-to-decision flow</h2></div></div><div class="flow"><div class="flow-node source"><small>01 · SOURCE</small><strong>PNCP / CSV</strong><span>official facts + fixtures</span></div><span class="flow-arrow">→</span><div class="flow-node"><small>02 · ORCHESTRATE</small><strong>UiPath</strong><span>queue, retry, review</span></div><span class="flow-arrow">→</span><div class="flow-node"><small>03 · VALIDATE</small><strong>Python API</strong><span>deterministic rules</span></div><span class="flow-arrow">→</span><div class="flow-node"><small>04 · RECORD</small><strong>SQL ledger</strong><span>audit + lineage</span></div><span class="flow-arrow">→</span><div class="flow-node output"><small>05 · CONSUME</small><strong>BI / API</strong><span>read-only insight</span></div></div><div class="architecture-note"><strong>Enterprise boundary</strong><p>UiPath credentials belong on a protected backend. The public site runs synthetic demo mode and never exposes an Orchestrator token or SAP endpoint.</p></div></section></section>
+
+        <section id="view-documentation" class="view">
+          <div class="documentation-intro panel"><div><span class="eyebrow">PORTFOLIO EVIDENCE</span><h2>Documentation</h2><p>Curated screenshots that make the workflow, controls, and verification trail easy to review.</p></div><span class="notice-code">SYNTHETIC / READ-ONLY</span></div>
+          <div class="evidence-grid">
+            <article class="evidence-card"><a href="evidence/architecture-system-map.png" target="_blank" rel="noreferrer"><img src="evidence/architecture-system-map.png" alt="RecoveryLedger system map showing UiPath and review paths"><div><span class="eyebrow">ARCHITECTURE</span><h3>System map</h3><p>Shows the coordinator, subworkflows, review branch, and no-authority boundary.</p></div></a></article>
+            <article class="evidence-card"><a href="evidence/runtime-execution-trace.jpg" target="_blank" rel="noreferrer"><img src="evidence/runtime-execution-trace.jpg" alt="UiPath Maestro completed execution trace"><div><span class="eyebrow">RUNTIME</span><h3>Execution trace</h3><p>Completed UiPath run with validation, Quick Form, and end state visible.</p></div></a></article>
+            <article class="evidence-card"><a href="evidence/uat-retest.jpg" target="_blank" rel="noreferrer"><img src="evidence/uat-retest.jpg" alt="UiPath UAT retest execution trace"><div><span class="eyebrow">UAT</span><h3>Retest evidence</h3><p>Reviewer flow, ledger readback, and the case-closed control in one trace.</p></div></a></article>
+            <article class="evidence-card"><a href="evidence/quality-status.jpg" target="_blank" rel="noreferrer"><img src="evidence/quality-status.jpg" alt="RecoveryLedger quality and status evidence"><div><span class="eyebrow">QUALITY</span><h3>Status and controls</h3><p>Shows the validation outcome and the stored status used for reconciliation.</p></div></a></article>
+            <article class="evidence-card"><a href="evidence/decision-reject.jpg" target="_blank" rel="noreferrer"><img src="evidence/decision-reject.jpg" alt="UiPath human review rejection evidence"><div><span class="eyebrow">DECISION LEDGER</span><h3>Reject path</h3><p>Human-review decision and comments are recorded without closing the case as successful.</p></div></a></article>
+            <article class="evidence-card"><a href="evidence/bi-verified.jpg" target="_blank" rel="noreferrer"><img src="evidence/bi-verified.jpg" alt="Power BI verified RecoveryLedger report"><div><span class="eyebrow">BI VERIFICATION</span><h3>Power BI reconciliation</h3><p>Verified report view connecting UAT outcomes to the read-only analysis layer.</p></div></a></article>
+          </div>
+          <div class="content-grid documentation-lower">
+            <section class="panel wide"><div class="panel-head"><div><span class="eyebrow">EVIDENCE MAP</span><h2>What each artifact proves</h2></div></div><div class="evidence-map"><div><strong>Workflow</strong><span>System map + execution trace</span></div><div><strong>UAT</strong><span>Retest and status evidence</span></div><div><strong>Controls</strong><span>Reject path, blocked-before-queue, no duplicate side effect</span></div><div><strong>Consumption</strong><span>Power BI refresh and reconciliation view</span></div></div></section>
+            <section class="panel"><div class="panel-head"><div><span class="eyebrow">CLAIM BOUNDARY</span><h2>Read this first</h2></div></div><ul class="limit-list"><li><span class="dot blue"></span>Public-data-backed simulation</li><li><span class="dot green"></span><code>canExecuteStock = false</code></li><li><span class="dot amber"></span>No SAP or company write is claimed</li><li><span class="dot amber"></span>29 upstream archives remain documented</li></ul></section>
+          </div>
+        </section>
       </main>
     </div>
     <div id="case-drawer" class="drawer" aria-hidden="true"><button class="drawer-close" id="drawer-close">×</button><div id="drawer-content"></div></div><div id="drawer-backdrop" class="backdrop" aria-hidden="true"></div>

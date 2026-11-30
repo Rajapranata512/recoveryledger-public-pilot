@@ -27,7 +27,7 @@ function openDrawer(c) {
   document.querySelector('#case-drawer').classList.add('open'); document.querySelector('#drawer-backdrop').classList.add('open'); document.querySelector('#case-drawer').setAttribute('aria-hidden', 'false');
 }
 function closeDrawer(){document.querySelector('#case-drawer').classList.remove('open');document.querySelector('#drawer-backdrop').classList.remove('open');document.querySelector('#case-drawer').setAttribute('aria-hidden','true');}
-function activate(view) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active-view')); document.querySelector(`#view-${view}`).classList.add('active-view'); document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view)); document.querySelector('#view-title').textContent = ({overview:'Operations overview',cases:'Case queue',quality:'Data quality',runs:'Run history',architecture:'System architecture'})[view]; }
+function activate(view) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active-view')); document.querySelector(`#view-${view}`).classList.add('active-view'); document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view)); document.querySelector('#view-title').textContent = ({overview:'Operations overview',cases:'Case queue',quality:'Data quality',runs:'Run history',architecture:'System architecture',documentation:'Documentation'})[view]; }
 
 document.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => activate(n.dataset.view)));
 document.querySelectorAll('[data-view-link]').forEach(n => n.addEventListener('click', () => activate(n.dataset.viewLink)));
