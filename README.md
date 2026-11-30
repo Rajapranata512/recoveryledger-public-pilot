@@ -1,5 +1,7 @@
 # RecoveryLedger Public-Data Pilot v1.1
 
+<!-- Vercel uses the static/Other preset; the public demo API is served by api/index.js. -->
+
 RecoveryLedger is a UiPath-orchestrated, public-data-backed evidence and exception-management pilot. It validates procurement evidence, routes uncertain cases to human review, prevents replay side effects, records timeout/error outcomes, and exports an auditable ledger for BI consumption.
 
 ## Public scope
