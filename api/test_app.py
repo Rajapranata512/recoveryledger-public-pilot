@@ -80,3 +80,4 @@ def test_case_intake_contract():
     response = client.post("/cases", json={"case_id": "WEB-DEMO-002", "scenario_code": "PD-CAN-02"})
     assert response.status_code == 201
     assert response.json()["status"] == "received"
+    assert response.json()["persistence"] == "stateless-demo"

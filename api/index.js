@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     let intake = req.body;
     if (typeof intake === 'string') { try { intake = JSON.parse(intake); } catch { return json(res, 400, { detail: 'Invalid JSON' }); } }
     if (!intake?.case_id || !validScenarios.has(intake?.scenario_code)) return json(res, 422, { detail: 'case_id and a valid scenario_code are required' });
-    return json(res, 201, { case_id: intake.case_id, scenario_code: intake.scenario_code, status: 'received', mode: 'synthetic-demo', canExecuteStock: false });
+    return json(res, 201, { case_id: intake.case_id, scenario_code: intake.scenario_code, status: 'received', mode: 'synthetic-demo', persistence: 'stateless-demo', idempotency_key_present: Boolean(req.headers['x-idempotency-key']), canExecuteStock: false });
   }
   if (req.method !== 'POST' || path !== '/validate') return json(res, 404, { detail: 'Not found' });
 

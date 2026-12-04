@@ -23,6 +23,7 @@ Browser UI
 - Validation: six official synthetic fixtures; all paths return `canExecuteStock=false`.
 - Browser audit history: local-only, explicitly labelled as demo storage.
 - UiPath: evidence and adapter boundary; no public token or SAP credential is exposed.
+- Intake lifecycle: browser sends an idempotency key to `POST /cases`, then calls `POST /validate`; the returned audit result is stored locally for review.
 
 ### Production evolution (requires separate approval)
 

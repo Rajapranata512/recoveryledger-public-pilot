@@ -66,7 +66,7 @@ def audit(audit_id: str) -> dict[str, object]:
 
 @app.post("/cases", status_code=201)
 def create_case(request: ValidationRequest) -> dict[str, object]:
-    return {"case_id": request.case_id, "scenario_code": request.scenario_code, "status": "received", "mode": "synthetic-demo", "canExecuteStock": False}
+    return {"case_id": request.case_id, "scenario_code": request.scenario_code, "status": "received", "mode": "synthetic-demo", "persistence": "stateless-demo", "idempotency_key_present": False, "canExecuteStock": False}
 
 
 @app.post("/validate")
