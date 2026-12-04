@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 
 const validScenarios = new Set(['PD-QTY-01', 'PD-CAN-02', 'PD-MUT-03', 'PD-RPL-04', 'PD-REJ-05', 'PD-TMO-06']);
+const fixtureCases = ['RL-PNCP-0001','RL-PNCP-0002','RL-PNCP-0003','RL-PNCP-0004','RL-PNCP-0005','RL-PNCP-0006'];
 
 function json(res, status, body) {
   res.statusCode = status;
@@ -17,6 +18,15 @@ export default async function handler(req, res) {
   if (req.method === 'GET' && path === '/health') return json(res, 200, { status: 'ok', scope: 'synthetic-read-only-demo' });
   if (req.method === 'GET' && path === '/ready') return json(res, 200, { enabled: false, configured: false, mode: 'demo-only', secrets_present: false });
   if (req.method === 'GET' && path === '/') return json(res, 200, { service: 'RecoveryLedger Demo API', mode: 'synthetic-demo' });
+  if (req.method === 'GET' && path === '/cases') return json(res, 200, { mode: 'synthetic-demo', persistence: 'stateless-demo', cases: fixtureCases.map((case_id, index) => ({case_id, scenario_code: [...validScenarios][index]})) });
+  if (req.method === 'GET' && path.startsWith('/cases/')) return json(res, 200, { case_id: decodeURIComponent(path.slice('/cases/'.length)), mode: 'synthetic-demo', status: 'available-for-validation', source: 'public-synthetic-fixture', canExecuteStock: false });
+  if (req.method === 'GET' && path.startsWith('/audit/')) return json(res, 200, { audit_id: decodeURIComponent(path.slice('/audit/'.length)), mode: 'synthetic-demo', note: 'Audit details are returned by POST /validate and retained in the browser demo history; no company data is persisted.' });
+  if (req.method === 'POST' && path === '/cases') {
+    let intake = req.body;
+    if (typeof intake === 'string') { try { intake = JSON.parse(intake); } catch { return json(res, 400, { detail: 'Invalid JSON' }); } }
+    if (!intake?.case_id || !validScenarios.has(intake?.scenario_code)) return json(res, 422, { detail: 'case_id and a valid scenario_code are required' });
+    return json(res, 201, { case_id: intake.case_id, scenario_code: intake.scenario_code, status: 'received', mode: 'synthetic-demo', canExecuteStock: false });
+  }
   if (req.method !== 'POST' || path !== '/validate') return json(res, 404, { detail: 'Not found' });
 
   let body = req.body;

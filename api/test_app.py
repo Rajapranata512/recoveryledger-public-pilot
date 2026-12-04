@@ -61,3 +61,22 @@ def test_response_is_reproducible_and_marked_synthetic():
     assert first["audit_id"] == second["audit_id"]
     assert first["mode"] == "synthetic-demo"
     assert first["companyImpactClaimed"] is False
+
+def test_case_contract_is_explicitly_read_only():
+    response = client.get("/cases")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["persistence"] == "stateless-demo"
+    assert len(body["cases"]) == 6
+
+def test_case_and_audit_lookup_do_not_claim_company_data():
+    case_body = client.get("/cases/WEB-DEMO-001").json()
+    audit_body = client.get("/audit/demo-example").json()
+    assert case_body["canExecuteStock"] is False
+    assert case_body["source"] == "public-synthetic-fixture"
+    assert "no company data" in audit_body["note"]
+
+def test_case_intake_contract():
+    response = client.post("/cases", json={"case_id": "WEB-DEMO-002", "scenario_code": "PD-CAN-02"})
+    assert response.status_code == 201
+    assert response.json()["status"] == "received"

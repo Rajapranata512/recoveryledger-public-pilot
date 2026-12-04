@@ -51,6 +51,23 @@ class UiPathJobRequest(BaseModel):
 async def create_uipath_job(request: UiPathJobRequest) -> dict[str, object]:
     return {"accepted": True, **await start_job(request.process_key, request.input_arguments)}
 
+@app.get("/cases")
+def cases() -> dict[str, object]:
+    codes = ("PD-QTY-01", "PD-CAN-02", "PD-MUT-03", "PD-RPL-04", "PD-REJ-05", "PD-TMO-06")
+    return {"mode": "synthetic-demo", "persistence": "stateless-demo", "cases": [{"case_id": f"RL-PNCP-{index:04d}", "scenario_code": code} for index, code in enumerate(codes, 1)]}
+
+@app.get("/cases/{case_id}")
+def case(case_id: str) -> dict[str, object]:
+    return {"case_id": case_id, "mode": "synthetic-demo", "status": "available-for-validation", "source": "public-synthetic-fixture", "canExecuteStock": False}
+
+@app.get("/audit/{audit_id}")
+def audit(audit_id: str) -> dict[str, object]:
+    return {"audit_id": audit_id, "mode": "synthetic-demo", "note": "Audit details are returned by POST /validate and retained in browser demo history; no company data is persisted."}
+
+@app.post("/cases", status_code=201)
+def create_case(request: ValidationRequest) -> dict[str, object]:
+    return {"case_id": request.case_id, "scenario_code": request.scenario_code, "status": "received", "mode": "synthetic-demo", "canExecuteStock": False}
+
 
 @app.post("/validate")
 def validate(request: ValidationRequest) -> dict[str, object]:
