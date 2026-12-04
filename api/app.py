@@ -24,6 +24,12 @@ app.add_middleware(
     allow_headers=["content-type"],
 )
 
+PUBLIC_FACTS = [
+    {"source_dataset": "PNCP/Compras.gov.br official open data", "source_month": "2021-08", "source_hash": "922f733b72df98ab62d350bd3a45ea86103d39e68c0d19aee77fd5b928bc34a1", "procurement_id": "1527370600008202100017", "organization_id": "ORG-8e8fccf163dd0e64", "description": "Luva para procedimento não cirúrgico", "status": "Homologado", "quantity": 20, "unit_price": 1476.2, "total_value": 18399.43, "synthetic": False, "canExecuteStock": False},
+    {"source_dataset": "PNCP/Compras.gov.br official open data", "source_month": "2021-08", "source_hash": "928c8b74cbcf3abb6842bc5d93cc4927d4027ff2f48d16b1ece8a5b707ade0c8", "procurement_id": "1604380600174202100007", "organization_id": "ORG-915e76732665d721", "description": "Alicate universal", "status": "Deserto", "quantity": 3, "unit_price": 53.7, "total_value": 70, "synthetic": False, "canExecuteStock": False},
+    {"source_dataset": "PNCP/Compras.gov.br official open data", "source_month": "2021-08", "source_hash": "6381f7a8abc5c7055c53ddb22bd7bf08d8389bc324d0efdcc e4f8ced1d01118".replace(" ", ""), "procurement_id": "1601920600186202100003", "organization_id": "ORG-915e76732665d721", "description": "Filtro ar", "status": "Homologado", "quantity": 1, "unit_price": 22, "total_value": 4111, "synthetic": False, "canExecuteStock": False},
+]
+
 
 class ValidationRequest(BaseModel):
     case_id: str = Field(min_length=1)
@@ -42,6 +48,10 @@ def health() -> dict[str, str]:
 @app.get("/ready")
 def ready() -> dict[str, object]:
     return readiness()
+
+@app.get("/public-facts")
+def public_facts() -> dict[str, object]:
+    return {"mode": "public-facts", "synthetic": False, "source_dataset": "PNCP/Compras.gov.br official open data", "source_url": "https://www.gov.br/pncp/pt-br/acesso-a-informacao/dados-abertos", "manifest_sha256": "06e8f87b30f39952525492bd338ba56fb7d954dd6aef3f0904a46d0ffb84abb1", "row_count": 9697, "facts": PUBLIC_FACTS}
 
 class UiPathJobRequest(BaseModel):
     process_key: str = Field(min_length=1)

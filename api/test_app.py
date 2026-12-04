@@ -81,3 +81,11 @@ def test_case_intake_contract():
     assert response.status_code == 201
     assert response.json()["status"] == "received"
     assert response.json()["persistence"] == "stateless-demo"
+
+def test_public_facts_are_real_and_separate_from_synthetic_controls():
+    body = client.get("/public-facts").json()
+    assert body["mode"] == "public-facts"
+    assert body["synthetic"] is False
+    assert body["row_count"] == 9697
+    assert body["facts"][0]["canExecuteStock"] is False
+    assert body["facts"][0]["source_dataset"].startswith("PNCP/")
